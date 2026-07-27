@@ -1730,7 +1730,7 @@ window.__TM_INVENTORY__ = [{"model": "4RS-1", "description": "Expander Station 4
   let dataLoaded     = false;
 
   // Map language → default currency
-  const LANG_CURRENCY  = { 'zh-Hant': 'HKD', th: 'THB' };
+  const LANG_CURRENCY  = { 'en': 'USD', 'zh-Hant': 'HKD', th: 'THB' };
   const CURRENCY_SYMBOL = { USD: '$', HKD: 'HK$', THB: '\u0E3F' };
 
   // ─── i18n ─────────────────────────────────────────────────────────────────
@@ -1768,9 +1768,7 @@ window.__TM_INVENTORY__ = [{"model": "4RS-1", "description": "Expander Station 4
 
   function switchLang(lang) {
     applyLang(lang);
-    if (LANG_CURRENCY[lang]) {
-      switchCurrency(LANG_CURRENCY[lang]);
-    }
+    switchCurrency(LANG_CURRENCY[lang] || 'USD');
     // Notify pages that language/currency changed
     notifyPageLangChange();
   }
@@ -2041,6 +2039,7 @@ window.__TM_INVENTORY__ = [{"model": "4RS-1", "description": "Expander Station 4
   // ─── Init ───────────────────────────────────────────────────────────────
   function initShell() {
     applyLang(currentLang);
+    switchCurrency(LANG_CURRENCY[currentLang] || 'USD');
 
     // Language dropdown
     const langBtn = document.getElementById('langBtn');
