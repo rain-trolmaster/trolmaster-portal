@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1537,6 +1537,7 @@ a:hover { text-decoration: underline; }
         <span style="font-size:10px;">▼</span>
       </button>
       <div class="lang-dd" id="langDD">
+        <div class="lang-opt" data-lang="en">English</div>
         <div class="lang-opt" data-lang="zh-Hant">繁體中文</div>
         <div class="lang-opt" data-lang="th">ภาษาไทย</div>
       </div>
@@ -1760,7 +1761,7 @@ window.__TM_INVENTORY__ = [{"model": "4RS-1", "description": "Expander Station 4
     // Update lang button text
     const langBtn = document.getElementById('langBtn');
     if (langBtn) {
-      const label = lang === 'zh-Hant' ? '中文' : 'ไทย';
+      const label = lang === 'en' ? 'EN' : lang === 'zh-Hant' ? '中文' : 'ไทย';
       langBtn.querySelector('span').textContent = label;
     }
   }
