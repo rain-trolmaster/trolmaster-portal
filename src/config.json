@@ -35,6 +35,8 @@
       "disabled": true
     }
   ],
+  "product_source": "local_q4",
+  "product_local_file": "src/data/products_q4.json",
   "google_sheets": {
     "product": {
       "sheet_id": "1p9dUGo767ZC1F293y8FQsDs4zeR52Owr",

@@ -126,8 +126,11 @@
   }
 
   async function loadProductData() {
+    // When product_source is local_q4, prices come from build-time Q4 data.
+    // Do NOT runtime-fetch the stale Google Sheet or it overwrites new prices.
+    const useLocalPrices = CONFIG.product_source === 'local_q4';
     try {
-      if (GVIZ_PRODUCT) {
+      if (!useLocalPrices && GVIZ_PRODUCT) {
         const resp = await fetch(GVIZ_PRODUCT + '&nocache=' + Date.now(), {
           signal: AbortSignal.timeout(8000)
         });
